@@ -1,6 +1,8 @@
 services:
   app:
-    build: .
+    build:
+      context: ..
+      dockerfile: Dockerfile
     container_name: timetracker-app-local-test
     environment:
       - TZ=${TZ:-Europe/Brussels}

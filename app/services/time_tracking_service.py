@@ -64,12 +64,7 @@ class TimeTrackingService:
                 # Mark template as used
                 template.record_usage()
                 db.session.commit()
-        """
-        Start a new timer for a user.
-        
-        Returns:
-            dict with 'success', 'message', and 'timer' keys
-        """
+
         # Check if user already has an active timer
         if self._is_locked_period(user_id, local_now()):
             return {
@@ -105,20 +100,6 @@ class TimeTrackingService:
                 "message": "Cannot start timer for an inactive project",
                 "error": "project_inactive",
             }
-
-        # Load template if provided
-        if template_id:
-            from app.models import TimeEntryTemplate
-
-            template = TimeEntryTemplate.query.filter_by(id=template_id, user_id=user_id).first()
-            if template:
-                if not project_id and template.project_id:
-                    project_id = template.project_id
-                if not task_id and template.task_id:
-                    task_id = template.task_id
-                if not notes and template.default_notes:
-                    notes = template.default_notes
-                template.record_usage()
 
         # Validate task if provided
         if task_id:
